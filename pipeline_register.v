@@ -19,7 +19,7 @@ module pipeline_register #(
     assign out_valid = valid_reg; // when data is stored, valid is asserted
     assign out_data  = data_reg; 
     
-  always_ff @(posedge clk or negedge rst_n) 
+  always @(posedge clk or negedge rst_n) 
     begin
         if (!rst_n) begin
             valid_reg <= 1'b0;  
@@ -29,7 +29,7 @@ module pipeline_register #(
                 data_reg  <= in_data;
                 valid_reg <= 1'b1; // since we are storing data we are making valid_reg as 1 
             end else if (out_ready) begin
-                valid_reg <= 1'b0; // since we are transfering to output we are making valid_reg as 0
+                valid_reg <= 1'b0; // since we are transferring to output, we are making valid_reg as 0
             end
         end
     end
